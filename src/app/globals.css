@@ -1,26 +1,180 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:is(.dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-page: var(--page);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --fg: var(--color-zinc-900);
+  --muted: var(--color-zinc-500);
+  --line: var(--color-zinc-100);
+  --surface: var(--color-zinc-100);
+  --page: #ffffff;
+}
+
+.dark {
+  --fg: var(--color-zinc-100);
+  --muted: var(--color-zinc-400);
+  --line: var(--color-zinc-800);
+  --surface: var(--color-zinc-900);
+  --page: var(--color-zinc-950);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+
+  .rounded-full {
+    corner-shape: round;
+  }
+
+  /* Scrollbar hidden on purpose for a clean look; the page still scrolls with wheel, touch and keyboard. */
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    scrollbar-width: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root { interpolate-size: allow-keywords; }
+
+/* ==========================================================================
+   Code highlighting (sugar-high token colours)
+   ========================================================================== */
+
+:root {
+  --sh-class: #6f42c1;
+  --sh-identifier: #24292e;
+  --sh-sign: #57606a;
+  --sh-property: #005cc5;
+  --sh-entity: #6f42c1;
+  --sh-jsxliterals: #24292e;
+  --sh-string: #0a3069;
+  --sh-keyword: #cf222e;
+  --sh-comment: #57606a;
+}
+
+.dark {
+  --sh-class: #7aa2f7;
+  --sh-identifier: #c0caf5;
+  --sh-sign: #89ddff;
+  --sh-string: #9ece6a;
+  --sh-keyword: #bb9af7;
+  --sh-comment: #9aa5ce;
+  --sh-jsxliterals: #7aa2f7;
+  --sh-property: #73daca;
+  --sh-entity: #e0af68;
+}
+
+pre,
+pre code {
+  color: var(--sh-identifier);
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+.fade-up { animation: fade-up 400ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--stagger, 0) * 50ms); }
+
+/* ==========================================================================
+   Accordion
+   Native <details name="work">. Height animates where ::details-content is supported; elsewhere it opens instantly.
+   ========================================================================== */
+
+details.accordion > summary { list-style: none; cursor: pointer; }
+details.accordion > summary::-webkit-details-marker { display: none; }
+details.accordion::details-content { block-size: 0; overflow: clip; transition: block-size 150ms cubic-bezier(0.23, 1, 0.32, 1), content-visibility 150ms allow-discrete; }
+details.accordion[open]::details-content { block-size: auto; transition-duration: 250ms; }
+details.accordion .accordion-chevron { transition: rotate 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+details.accordion[open] .accordion-chevron { rotate: 180deg; }
+details.accordion .accordion-reveal { opacity: 0; transform: translateY(4px); transition: opacity 100ms ease-out, transform 100ms ease-out; }
+details.accordion[open] .accordion-reveal { opacity: 1; transform: none; transition-duration: 300ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(60ms + var(--stagger, 0) * 50ms); }
+
+/* ==========================================================================
+   Lightbox
+   Native <dialog>.
+   ========================================================================== */
+
+dialog.lightbox { opacity: 0; scale: 0.96; transition: opacity 150ms ease-out, scale 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete; }
+/* scale: none (not 1) so the fixed close button stays anchored to the viewport. */
+dialog.lightbox[open] { opacity: 1; scale: none; transition-duration: 250ms; transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+@starting-style { dialog.lightbox[open] { opacity: 0; scale: 0.96; } }
+dialog.lightbox::backdrop { background: rgb(0 0 0 / 0); transition: background-color 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete; }
+dialog.lightbox[open]::backdrop { background: rgb(0 0 0 / 0.4); }
+@starting-style { dialog.lightbox[open]::backdrop { background: rgb(0 0 0 / 0); } }
+
+/* ==========================================================================
+   Scroll progress
+   Pure CSS (used by the post page); hidden where scroll timelines aren't supported.
+   ========================================================================== */
+
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-progress { transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: scroll(root); }
+@supports not (animation-timeline: scroll()) { .scroll-progress { display: none; } }
+
+/* ==========================================================================
+   Focus
+   ========================================================================== */
+
+:where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-zinc-900);
+  outline-offset: 3px;
+}
+.dark :where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: var(--color-zinc-100); }
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+  details.accordion::details-content, details.accordion .accordion-chevron, details.accordion .accordion-reveal, dialog.lightbox, dialog.lightbox::backdrop { transition: none; }
+  details.accordion .accordion-reveal { transform: none; }
 }
