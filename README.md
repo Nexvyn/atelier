@@ -17,7 +17,7 @@ pnpm dev
 
 ## Deploy
 
-Or deploy it anywhere that runs Next.js: run `pnpm build`, then `pnpm start`. Set `url` in `src/content/site.ts` to your domain first, so links, the sitemap and share images point to the right place.
+Deploy it anywhere that runs Next.js: run `pnpm build`, then `pnpm start`. Set `url` in `src/content/site.ts` to your domain first, so links, the sitemap and share images point to the right place.
 
 ## Feedback
 

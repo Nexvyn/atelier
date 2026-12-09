@@ -2,7 +2,24 @@
 
 This is a base structure, not a finished site. Swap in your content, then add your own taste: change the type, colours, layout and motion until it feels like you. Don't ship it as it is.
 
+**Remove all of my content before you publish.** My name, intro, projects, work history, blog post, logos, screenshots and icons are mine, not part of the template. Replace every one of them with yours.
+
 Everything personal lives in a few files.
+
+## Photos and assets to delete
+
+Every one of these is mine. Delete them and add your own:
+
+| File | What it is |
+|---|---|
+| `public/projects/kudos.webp`, `nexvyn-ui.webp`, `runeicons.webp`, `rynix-studio.webp` | Project screenshots |
+| `public/logos/nexvyn-ui.svg`, `runeicons.svg` | Work experience logos |
+| `public/blog/dont-wait-for-the-slide.webp` | Blog post cover |
+| `src/app/favicon.ico` | Browser tab icon |
+| `public/icons/icon-32.png`, `icon-180.png`, `icon-192.png`, `icon-512.png` | App and home screen icons |
+| `.github/screenshot.webp` | The README screenshot |
+
+`src/assets/og/geist-400.ttf` is the Geist font used for share images. It's not mine, so you can keep it.
 
 ## 1. Your details
 
@@ -47,6 +64,8 @@ The code is MIT. Keep the `LICENSE` file as it is, and add your own name if you 
 
 ## Check it
 
+Search the project for `nexvyn`, `runeicons`, `rynix` and `kudos`. Nothing should come up outside `LICENSE`.
+
 ```bash
 pnpm install
 pnpm dev     # http://localhost:3000
@@ -60,7 +79,9 @@ Share images are at `/opengraph-image` and `/blog/<slug>/opengraph-image`. Open 
 Paste this into your AI coding assistant from the project folder, and fill in your details:
 
 ```
-This is a Next.js portfolio. Replace the owner's content with mine.
+This is a Next.js portfolio built on someone else's base structure.
+Remove ALL of the original owner's content (Nexvyn): name, intro, projects,
+work history, blog post, logos, screenshots and icons. Replace it with mine.
 
 Edit only these:
 - src/content/site.ts: name, role, url, description, intro, email, twitterHandle, links
@@ -68,10 +89,17 @@ Edit only these:
 - src/content/work.ts: my work history
 - src/content/posts/: remove the sample post, add mine if I give you one
 - src/app/layout.tsx: the keywords list
-- public/projects, public/logos, public/blog: replace the images with the ones I give you
+- Delete ALL of the owner's photos and assets, and add the ones I give you:
+  public/projects/*.webp (project screenshots), public/logos/*.svg (work logos),
+  public/blog/*.webp (post cover), src/app/favicon.ico and public/icons/*.png
+  (icons: 32, 180, 192, 512 px), .github/screenshot.webp (README screenshot).
+  Keep src/assets/og/geist-400.ttf (a font, not the owner's).
+- README.md: rewrite it for my portfolio
 
 Only swap the content for now; I'll change the design myself afterwards.
-Use pnpm. Run `pnpm build` at the end and fix any errors.
+Use pnpm. At the end, search the project for "nexvyn", "runeicons", "rynix" and
+"kudos" and remove anything left (except the LICENSE copyright line).
+Then run `pnpm build` and fix any errors.
 
 My details:
 - Name:
