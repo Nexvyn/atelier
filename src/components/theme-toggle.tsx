@@ -2,7 +2,7 @@
 
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons'
-import { THEME_STORAGE_KEY } from '@/lib/theme-script'
+import { THEME_COLOR_DARK, THEME_COLOR_LIGHT, THEME_STORAGE_KEY } from '@/lib/theme-script'
 
 const ICON_TRANSITION =
   'transition-[opacity,scale,rotate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none'
@@ -13,6 +13,9 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle('dark', isDark)
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
     localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light')
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT
+    })
   }
 
   return (

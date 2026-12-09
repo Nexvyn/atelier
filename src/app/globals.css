@@ -158,6 +158,8 @@ dialog.lightbox[open]::backdrop { background: rgb(0 0 0 / 0.4); }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .scroll-progress { transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: scroll(root); }
 @supports not (animation-timeline: scroll()) { .scroll-progress { display: none; } }
+/* animation: none is needed: the 0s grow-x fill would otherwise hold scaleX(1) over the JS transform. */
+html[data-progress-fallback] .scroll-progress { display: block; animation: none; transform-origin: 0 50%; transform: scaleX(0); }
 
 /* ==========================================================================
    Focus

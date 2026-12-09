@@ -4,15 +4,15 @@ import { Geist } from 'next/font/google'
 import './globals.css'
 import { site } from '@/content/site'
 import { buildMetadata } from '@/lib/metadata'
-import { THEME_SCRIPT } from '@/lib/theme-script'
+import { THEME_COLOR_DARK, THEME_COLOR_LIGHT, THEME_SCRIPT } from '@/lib/theme-script'
 import { SiteHeader } from '@/components/site-header'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLOR_LIGHT },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLOR_DARK },
   ],
 }
 

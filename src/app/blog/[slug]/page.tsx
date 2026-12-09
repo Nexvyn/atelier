@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowLeft01Icon } from '@hugeicons/core-free-icons'
@@ -13,6 +12,8 @@ import { JsonLd } from '@/components/json-ld'
 import { PostBody } from '@/components/post-body'
 
 type Params = Promise<{ slug: string }>
+
+export const instant = false
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }))
@@ -37,7 +38,11 @@ export async function generateMetadata({
   })
 }
 
-export default function PostPage({ params }: { params: Params }) {
+export default async function PostPage({ params }: { params: Params }) {
+  const { slug } = await params
+  const post = getPost(slug)
+  if (!post) notFound()
+
   return (
     <>
       <Link
@@ -47,29 +52,6 @@ export default function PostPage({ params }: { params: Params }) {
         <HugeiconsIcon icon={ArrowLeft01Icon} size={16} aria-hidden />
         Home
       </Link>
-      <Suspense fallback={<PostSkeleton />}>
-        <PostArticle params={params} />
-      </Suspense>
-    </>
-  )
-}
-
-function PostSkeleton() {
-  return (
-    <div className="not-prose" aria-hidden>
-      <div className="mt-2 h-8 w-3/4 rounded bg-surface" />
-      <div className="mt-3 h-4 w-24 rounded bg-surface" />
-    </div>
-  )
-}
-
-async function PostArticle({ params }: { params: Params }) {
-  const { slug } = await params
-  const post = getPost(slug)
-  if (!post) notFound()
-
-  return (
-    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
